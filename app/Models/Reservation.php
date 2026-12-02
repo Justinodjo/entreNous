@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\PaymentMethod;
+use App\Enums\PaymentStatus;
+use App\Enums\ReservationStatus;
+use Database\Factories\ReservationFactory;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Reservation extends Model
+{
+    /** @use HasFactory<ReservationFactory> */
+    use HasFactory;
+
+    protected $fillable = [
+        'reference', 'dinner_id', 'first_name', 'last_name', 'job_title', 'company', 'phone', 'email',
+        'challenge', 'dietary_notes', 'payment_method', 'payment_status', 'status',
+        'price_fcfa', 'service_fee_fcfa', 'total_fcfa', 'access_token',
+        'confidentiality_accepted_at', 'confirmed_at', 'cancelled_at', 'admin_notes',
+    ];
+
+    protected $hidden = ['access_token'];
+
+    protected function casts(): array
+    {
+        return [
+            'payment_method' => PaymentMethod::class,
+            'payment_status' => PaymentStatus::class,
+            'status' => ReservationStatus::class,
+            'confidentiality_accepted_at' => 'datetime',
+            'confirmed_at' => 'datetime',
+            'cancelled_at' => 'datetime',
+        ];
+    }
+
+    public function dinner(): BelongsTo
+    {
+        return $this->belongsTo(Dinner::class);
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->whereIn('status', array_map(fn ($s) => $s->value, ReservationStatus::active()));
+    }
+
+    public function fullName(): string
+    {
+        return trim($this->first_name.' '.$this->last_name);
+    }
+
+    public function isCancelled(): bool
+    {
+        return $this->status === ReservationStatus::Cancelled;
+    }
+}

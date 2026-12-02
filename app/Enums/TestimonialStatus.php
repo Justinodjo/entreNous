@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Enums;
+
+enum TestimonialStatus: string
+{
+    case Pending = 'pending';
+    case Approved = 'approved';
+    case Rejected = 'rejected';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Pending => 'En attente de modération',
+            self::Approved => 'Approuvé',
+            self::Rejected => 'Refusé',
+        };
+    }
+}

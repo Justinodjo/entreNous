@@ -1,0 +1,62 @@
+/* Entre nous · Administration — palette reprise de la charte publique. */
+:root{--navy:#0E1260;--red:#E5262D;--cyan:#14C3DC;--yellow:#F7D33A;--ink:#111;--muted:#3A3D52;--line:#E8E8EF;--soft:#F4F4F8;--field:#C9CBDA}
+*{box-sizing:border-box}
+body.admin{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--soft)}
+.admin a{color:var(--navy)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hp{position:absolute;left:-9999px}
+.shell{display:flex;flex-direction:column;min-height:100vh}
+.side{background:var(--navy);color:#fff;padding:16px}
+.side__brand{display:block;margin-bottom:12px}
+.side__brand img{width:140px;height:auto;display:block}
+.side nav{display:flex;flex-wrap:wrap;gap:4px}
+.side nav a{color:#D9DBEF;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
+.side nav a:hover,.side nav a[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff}
+.side__user{margin-top:12px;font-size:13px;color:#B9BCDA}
+.side__user form{display:inline}
+.side__user button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font:inherit}
+.main{flex:1;padding:20px;min-width:0}
+.main h1{margin:0 0 20px;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:30px;color:var(--navy)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat span{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#FAFAFD}
+.btn{display:inline-block;font:inherit;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);text-decoration:none;cursor:pointer}
+.btn--primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn--navy{background:var(--navy);color:#fff}
+.btn--danger{border-color:#B3141B;color:#B3141B}
+.btn--sm{padding:5px 12px;font-size:12px}
+.inline{display:inline}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--navy)}
+.tag--ok{background:#E7F8EE;color:#0B5A2D}.tag--warn{background:#FFF4D6;color:#7A5A00}.tag--ko{background:#FDECEC;color:#8A1117}
+.notice{border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:16px}
+.notice--ok{background:#E7F8EE;color:#0B5A2D;border:1px solid #B5E6C9}
+.notice--error{background:#FDECEC;color:#8A1117;border:1px solid #F4BDBF}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}
+.field--wide{grid-column:1/-1}
+.input{font:inherit;font-weight:400;font-size:15px;padding:10px 12px;border:1px solid var(--field);border-radius:8px;background:#fff;min-width:0}
+.field__hint{font-weight:400;font-size:12px;color:var(--muted)}
+.field__error{font-weight:500;font-size:13px;color:#B3141B}
+.check{display:flex;align-items:center;gap:8px;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:16px}
+.filters select,.filters input{font:inherit;padding:8px 10px;border:1px solid var(--field);border-radius:8px}
+.dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 16px;font-size:14px;margin:0}
+.dl dt{color:var(--muted)}.dl dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font-size:14px}
+.pagination{margin-top:14px}
+.login{max-width:380px;margin:12vh auto;padding:0 16px}
+.login .card{padding:28px}
+.logo-thumb{max-height:36px;max-width:90px;object-fit:contain}
+@media (min-width:900px){
+  .shell{flex-direction:row}
+  .side{width:230px;flex:none;padding:20px}
+  .side nav{flex-direction:column}
+  .main{padding:28px 32px}
+}

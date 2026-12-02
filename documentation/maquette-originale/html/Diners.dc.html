@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Entre nous – Les dîners</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;family=Yellowtail&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0E1260}a:hover{color:#E5262D}
+</style>
+</helmet>
+<div style="font-family: Inter, Arial, sans-serif; color: #111111; background: #FFFFFF; width: 100%">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E8E8EF">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" aria-label="Entre nous, accueil" style="display: block; padding: 6px 0"><img src="./assets/efaf68a3deb8b28990cb9a749fc9ebf5.png" alt="Entre nous · Dîner privé" style="display: block; width: 170px; height: auto"></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="Main.dc.html#concept" style="text-decoration: none; padding: 12px 0">Le concept</a>
+<a href="Diners.dc.html" aria-current="page" style="text-decoration: none; padding: 12px 0; font-weight: 700; border-bottom: 2px solid #E5262D">Les dîners</a>
+<a href="Temoignages.dc.html" style="text-decoration: none; padding: 12px 0">Ils étaient à table</a>
+<a href="Partenaires.dc.html" style="text-decoration: none; padding: 12px 0">Restaurants &amp; partenaires</a>
+<a href="Contact.dc.html" style="text-decoration: none; padding: 12px 0">Contact</a>
+</div>
+<a href="Reservation.dc.html" style="text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border-radius: 999px; background: #E5262D; color: #FFFFFF">Réserver ma place</a>
+</nav>
+</header>
+
+<!-- EN-TETE -->
+<section style="position: relative; overflow: hidden; background: #0E1260; color: #FFFFFF">
+<div aria-hidden="true" style="position: absolute; right: -110px; top: -140px; width: 340px; height: 320px; border-radius: 50% 50% 46% 54% / 52% 48% 52% 48%; background: #14C3DC"><div style="position: absolute; left: 70px; bottom: 60px; width: 100px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.35); transform: rotate(-20deg)"></div></div>
+<div aria-hidden="true" style="position: absolute; left: 52%; bottom: -16px; width: 44px; height: 44px; border-radius: 0 50% 50% 50%; background: #F7D33A; transform: rotate(-135deg)"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px 24px 64px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #14C3DC">Saison [N] · [Année]</div>
+<h1 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.08">Les dîners <span style="font-family: Yellowtail, cursive; color: #F7D33A">de la saison</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #D9DBEF">Un secteur par soirée, douze places par table. Choisissez la vôtre.</p>
+</div>
+</section>
+
+<!-- FILTRES -->
+<section style="border-bottom: 1px solid #E8E8EF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #3A3D52; margin-right: 6px">Secteur</span>
+<button type="button" aria-pressed="true" style="font: inherit; font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: 999px; border: 1px solid #0E1260; background: #0E1260; color: #FFFFFF">Tous</button>
+<button type="button" style="font: inherit; font-size: 14px; padding: 12px 18px; border-radius: 999px; border: 1px solid #D5D7E3; background: #FFFFFF; color: #0E1260">Entrepreneurs</button>
+<button type="button" style="font: inherit; font-size: 14px; padding: 12px 18px; border-radius: 999px; border: 1px solid #D5D7E3; background: #FFFFFF; color: #0E1260">Santé</button>
+<button type="button" style="font: inherit; font-size: 14px; padding: 12px 18px; border-radius: 999px; border: 1px solid #D5D7E3; background: #FFFFFF; color: #0E1260">Finance</button>
+<button type="button" style="font: inherit; font-size: 14px; padding: 12px 18px; border-radius: 999px; border: 1px solid #D5D7E3; background: #FFFFFF; color: #0E1260">Numérique</button>
+<button type="button" style="font: inherit; font-size: 14px; padding: 12px 18px; border-radius: 999px; border: 1px solid #D5D7E3; background: #FFFFFF; color: #0E1260">BTP</button>
+<button type="button" style="font: inherit; font-size: 14px; padding: 12px 18px; border-radius: 999px; border: 1px solid #D5D7E3; background: #FFFFFF; color: #0E1260">Agro</button>
+<button type="button" style="font: inherit; font-size: 14px; padding: 12px 18px; border-radius: 999px; border: 1px solid #D5D7E3; background: #FFFFFF; color: #0E1260">Juridique</button>
+<button type="button" style="font: inherit; font-size: 14px; padding: 12px 18px; border-radius: 999px; border: 1px solid #D5D7E3; background: #FFFFFF; color: #0E1260">Culture &amp; création</button>
+<button type="button" style="font: inherit; font-size: 14px; padding: 12px 18px; border-radius: 999px; border: 1px solid #D5D7E3; background: #FFFFFF; color: #0E1260">Communication</button>
+</div>
+</section>
+
+<!-- LISTE -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 88px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+
+<article style="border: 1px solid #E8E8EF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #0E1260; color: #FFFFFF; padding: 26px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #14C3DC">Entrepreneurs</div><div style="font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.15; margin-top: 10px">Les entrepreneurs <span style="font-family: Yellowtail, cursive; color: #F7D33A">à table</span></div></div>
+<span style="flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: #E5262D">[N] places</span>
+</div>
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="font-weight: 600; color: #0E1260">[Jour, date] · [19 h 30]</div><div style="font-size: 15px; color: #3A3D52">[Restaurant hôte], [Ville]</div><div style="font-size: 15px; color: #3A3D52">[PRIX] FCFA</div></div>
+<div style="padding: 0 28px 28px"><a href="Diner.dc.html" style="display: inline-block; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border-radius: 999px; background: #E5262D; color: #FFFFFF">Voir le dîner</a></div>
+</article>
+
+<article style="border: 1px solid #E8E8EF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #0E1260; color: #FFFFFF; padding: 26px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #14C3DC">Santé</div><div style="font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.15; margin-top: 10px">Les soignants <span style="font-family: Yellowtail, cursive; color: #F7D33A">à table</span></div></div>
+<span style="flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: #E5262D">12 places</span>
+</div>
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="font-weight: 600; color: #0E1260">[Jour, date] · [19 h 30]</div><div style="font-size: 15px; color: #3A3D52">[Restaurant hôte], [Ville]</div><div style="font-size: 15px; color: #3A3D52">[PRIX] FCFA</div></div>
+<div style="padding: 0 28px 28px"><a href="Diner.dc.html" style="display: inline-block; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border-radius: 999px; background: #E5262D; color: #FFFFFF">Voir le dîner</a></div>
+</article>
+
+<article style="border: 1px solid #E8E8EF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #0E1260; color: #FFFFFF; padding: 26px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #14C3DC">Juridique</div><div style="font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.15; margin-top: 10px">Les juristes <span style="font-family: Yellowtail, cursive; color: #F7D33A">à table</span></div></div>
+<span style="flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: #E5262D">[N] places</span>
+</div>
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="font-weight: 600; color: #0E1260">[Jour, date] · [19 h 30]</div><div style="font-size: 15px; color: #3A3D52">[Restaurant hôte], [Ville]</div><div style="font-size: 15px; color: #3A3D52">[PRIX] FCFA</div></div>
+<div style="padding: 0 28px 28px"><a href="Diner.dc.html" style="display: inline-block; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border-radius: 999px; background: #E5262D; color: #FFFFFF">Voir le dîner</a></div>
+</article>
+
+<article style="border: 1px solid #E8E8EF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #0E1260; color: #FFFFFF; padding: 26px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #14C3DC">Numérique</div><div style="font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.15; margin-top: 10px">Les bâtisseurs du numérique <span style="font-family: Yellowtail, cursive; color: #F7D33A">à table</span></div></div>
+<span style="flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: #E5262D">[N] places</span>
+</div>
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="font-weight: 600; color: #0E1260">[Jour, date] · [19 h 30]</div><div style="font-size: 15px; color: #3A3D52">[Restaurant hôte], [Ville]</div><div style="font-size: 15px; color: #3A3D52">[PRIX] FCFA</div></div>
+<div style="padding: 0 28px 28px"><a href="Diner.dc.html" style="display: inline-block; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border-radius: 999px; background: #E5262D; color: #FFFFFF">Voir le dîner</a></div>
+</article>
+
+<article style="border: 1px solid #E8E8EF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #0E1260; color: #FFFFFF; padding: 26px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #14C3DC">Finance</div><div style="font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.15; margin-top: 10px">Les financiers <span style="font-family: Yellowtail, cursive; color: #F7D33A">à table</span></div></div>
+<span style="flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: #FFFFFF; color: #0E1260">Complet</span>
+</div>
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="font-weight: 600; color: #0E1260">[Jour, date] · [19 h 30]</div><div style="font-size: 15px; color: #3A3D52">[Restaurant hôte], [Ville]</div><div style="font-size: 15px; color: #3A3D52">Liste d'attente ouverte</div></div>
+<div style="padding: 0 28px 28px"><a href="Contact.dc.html" style="display: inline-block; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 13px 21px; border-radius: 999px; border: 1px solid #0E1260; color: #0E1260">Liste d'attente</a></div>
+</article>
+
+<article style="border: 1px solid #E8E8EF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #0E1260; color: #FFFFFF; padding: 26px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #14C3DC">Agro</div><div style="font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.15; margin-top: 10px">Les acteurs de l'agro <span style="font-family: Yellowtail, cursive; color: #F7D33A">à table</span></div></div>
+<span style="flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: #E5262D">[N] places</span>
+</div>
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="font-weight: 600; color: #0E1260">[Jour, date] · [19 h 30]</div><div style="font-size: 15px; color: #3A3D52">[Restaurant hôte], [Ville]</div><div style="font-size: 15px; color: #3A3D52">[PRIX] FCFA</div></div>
+<div style="padding: 0 28px 28px"><a href="Diner.dc.html" style="display: inline-block; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border-radius: 999px; background: #E5262D; color: #FFFFFF">Voir le dîner</a></div>
+</article>
+
+<article style="border: 1px solid #E8E8EF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #0E1260; color: #FFFFFF; padding: 26px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #14C3DC">Communication</div><div style="font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.15; margin-top: 10px">Les communicants <span style="font-family: Yellowtail, cursive; color: #F7D33A">à table</span></div></div>
+<span style="flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: #E5262D">[N] places</span>
+</div>
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="font-weight: 600; color: #0E1260">[Jour, date] · [19 h 30]</div><div style="font-size: 15px; color: #3A3D52">[Restaurant hôte], [Ville]</div><div style="font-size: 15px; color: #3A3D52">[PRIX] FCFA</div></div>
+<div style="padding: 0 28px 28px"><a href="Diner.dc.html" style="display: inline-block; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border-radius: 999px; background: #E5262D; color: #FFFFFF">Voir le dîner</a></div>
+</article>
+
+</div>
+
+<div aria-hidden="true" style="max-width: 360px; margin: 72px auto 40px; display: flex; align-items: center; gap: 14px"><span style="flex: 1; height: 1px; background: #0E1260"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #E5262D"></span><span style="flex: 1; height: 1px; background: #0E1260"></span></div>
+<div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 34px; color: #0E1260">Votre secteur n'est pas encore à table ?</h2>
+<p style="margin: 0; font-size: 16px; color: #3A3D52">Dites-le-nous : nous ouvrons une édition dès qu'une table se forme.</p>
+<a href="Contact.dc.html" style="margin-top: 6px; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border-radius: 999px; border: 1px solid #0E1260; color: #0E1260">Proposer un secteur</a>
+</div>
+</section>
+
+<footer style="background: #0E1260; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; font-size: 13px; color: #B9BCDA">
+<img src="./assets/7c1d49ec77ca4b1ed4e4b9d112ecb5b5.png" alt="Entre nous · Dîner privé" style="width: 160px; height: auto">
+<div>[Téléphone] · [E-mail] · #EntreNous #DînerPrivé</div>
+<div>© 2026 Entre nous · <a href="#mentions" style="color: #B9BCDA">Mentions légales</a></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
