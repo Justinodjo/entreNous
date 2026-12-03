@@ -6,6 +6,7 @@ use App\Enums\MessageSource;
 use App\Http\Requests\PartnerContactRequest;
 use App\Models\ContactMessage;
 use App\Models\Partner;
+use App\Services\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -18,9 +19,9 @@ class PartnerController extends Controller
         ]);
     }
 
-    public function store(PartnerContactRequest $request): RedirectResponse
+    public function store(PartnerContactRequest $request, NotificationService $notifications): RedirectResponse
     {
-        ContactMessage::create([
+        $message = ContactMessage::create([
             'source' => MessageSource::Partners,
             'subject' => $request->validated('subject'),
             'name' => $request->validated('name'),
@@ -29,6 +30,8 @@ class PartnerController extends Controller
             'message' => $request->validated('message') ?? '',
             'ip_address' => $request->ip(),
         ]);
+
+        $notifications->contactReceived($message);
 
         return redirect()->to(route('partners.index').'#formulaire')
             ->with('status', 'Merci ! Nous vous recontactons sous 48 heures.');
