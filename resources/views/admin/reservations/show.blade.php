@@ -36,4 +36,14 @@
 <form class="inline" method="POST" action="{{ route('admin.reservations.destroy', $reservation) }}" onsubmit="return confirm('Supprimer définitivement ?')">@csrf @method('DELETE')<button class="btn btn--danger">Supprimer</button></form>
 @endcan
 </div>
+@if ($reservation->payments->isNotEmpty())
+<div class="card">
+<strong>Tentatives de paiement en ligne</strong>
+<ul>
+@foreach ($reservation->payments->sortByDesc('id') as $payment)
+<li>{{ $payment->created_at->format('d/m/Y H:i') }} · {{ number_format($payment->amount_fcfa, 0, ',', ' ') }} FCFA · {{ $payment->status->label() }} · transaction {{ $payment->provider_transaction_id ?: '—' }}</li>
+@endforeach
+</ul>
+</div>
+@endif
 @endsection
