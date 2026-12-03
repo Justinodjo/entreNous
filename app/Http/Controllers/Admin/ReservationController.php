@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ReservationUpdateRequest;
 use App\Models\Dinner;
 use App\Models\Reservation;
+use App\Services\NotificationService;
 use App\Services\ReservationService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -18,8 +19,10 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReservationController extends Controller
 {
-    public function __construct(private readonly ReservationService $reservations)
-    {
+    public function __construct(
+        private readonly ReservationService $reservations,
+        private readonly NotificationService $notifications,
+    ) {
     }
 
     public function index(Request $request): View
@@ -41,7 +44,7 @@ class ReservationController extends Controller
         $this->authorize('view', $reservation);
 
         return view('admin.reservations.show', [
-            'reservation' => $reservation->load('dinner.partner'),
+            'reservation' => $reservation->load('dinner.partner', 'payments'),
             'statuses' => ReservationStatus::cases(),
             'paymentStatuses' => PaymentStatus::cases(),
         ]);
@@ -73,9 +76,14 @@ class ReservationController extends Controller
         $this->authorize('update', $reservation);
 
         try {
-            $this->reservations->markPaid($reservation);
+            $wasPaid = $reservation->payment_status === PaymentStatus::Paid;
+            $reservation = $this->reservations->markPaid($reservation);
         } catch (ReservationException $e) {
             return back()->withErrors(['form' => $e->getMessage()]);
+        }
+
+        if (! $wasPaid) {
+            $this->notifications->paymentConfirmed($reservation->load('dinner'));
         }
 
         return back()->with('status', 'Paiement enregistré : la réservation est confirmée.');
@@ -85,7 +93,12 @@ class ReservationController extends Controller
     {
         $this->authorize('update', $reservation);
 
-        $this->reservations->cancel($reservation, byGuest: false);
+        $wasCancelled = $reservation->isCancelled();
+        $reservation = $this->reservations->cancel($reservation, byGuest: false);
+
+        if (! $wasCancelled) {
+            $this->notifications->reservationCancelled($reservation->load('dinner'));
+        }
 
         return back()->with('status', 'Réservation annulée : la place est de nouveau disponible.');
     }
