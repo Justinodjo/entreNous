@@ -7,7 +7,9 @@ use App\Http\Controllers\DinnerController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\FedaPayWebhookController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +31,11 @@ Route::get('/reservation/{reference}/{token}', [ReservationController::class, 's
 Route::get('/reservation/{reference}/{token}/agenda.ics', [ReservationController::class, 'calendar'])->name('reservations.calendar');
 Route::post('/reservation/{reference}/{token}/annuler', [ReservationController::class, 'cancel'])
     ->middleware('throttle:forms')->name('reservations.cancel');
+
+Route::post('/reservation/{reference}/{token}/payer', [PaymentController::class, 'checkout'])
+    ->middleware('throttle:forms')->name('reservations.pay');
+Route::get('/reservation/{reference}/{token}/paiement/retour', [PaymentController::class, 'return'])->name('payments.return');
+Route::post('/webhooks/fedapay', FedaPayWebhookController::class)->name('webhooks.fedapay');
 
 Route::get('/partenaires', [PartnerController::class, 'index'])->name('partners.index');
 Route::post('/partenaires', [PartnerController::class, 'store'])
@@ -78,6 +85,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('testimonials/{testimonial}', [Admin\TestimonialController::class, 'destroy'])->name('testimonials.destroy');
 
         Route::resource('messages', Admin\ContactMessageController::class)->only(['index', 'show', 'update', 'destroy']);
+        Route::post('messages/{message}/repondre', [Admin\ContactMessageController::class, 'reply'])->name('messages.reply');
 
         Route::resource('faqs', Admin\FaqController::class)->except('show');
 
