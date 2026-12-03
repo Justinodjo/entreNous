@@ -34,6 +34,7 @@ class StoreReservationRequest extends FormRequest
             'dietary_notes' => ['nullable', 'string', 'max:255'],
             'payment_method' => ['required', Rule::enum(PaymentMethod::class)],
             'confidentiality' => ['accepted'],
+            'contact_consent' => ['nullable', 'boolean'],
         ];
     }
 
