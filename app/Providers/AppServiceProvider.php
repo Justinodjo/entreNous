@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Contracts\PaymentGateway;
 use App\Models\Dinner;
 use App\Models\Reservation;
 use App\Models\Setting;
@@ -9,6 +10,7 @@ use App\Models\User;
 use App\Policies\DinnerPolicy;
 use App\Policies\ReservationPolicy;
 use App\Policies\UserPolicy;
+use App\Services\FedaPayGateway;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -21,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        $this->app->bind(PaymentGateway::class, FedaPayGateway::class);
     }
 
     public function boot(): void
