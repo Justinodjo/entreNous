@@ -13,6 +13,18 @@
 </dl>
 <p class="pre">{{ $message->message ?: '(Aucun message)' }}</p>
 </div>
+@if ($message->replied_at)
+<div class="card"><strong>Réponse envoyée le {{ $message->replied_at->format('d/m/Y H:i') }}</strong><p class="pre">{{ $message->reply_body }}</p></div>
+@endif
+@if ($message->email)
+<form class="card form" method="POST" action="{{ route('admin.messages.reply', $message) }}">
+@csrf
+<label class="field field--wide">Répondre à {{ $message->email }}
+<textarea name="reply_body" class="input" rows="6" required minlength="5" maxlength="5000">{{ old('reply_body') }}</textarea></label>
+@error('reply_body')<p class="field__error" role="alert">{{ $message }}</p>@enderror
+<div class="field--wide"><button class="btn btn--primary" type="submit">Envoyer la réponse par e-mail</button></div>
+</form>
+@endif
 <form class="card form" method="POST" action="{{ route('admin.messages.update', $message) }}">
 @csrf @method('PUT')
 <label class="field">Statut
