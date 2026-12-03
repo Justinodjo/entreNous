@@ -27,6 +27,9 @@ return [
         ['time' => '22 h 00', 'label' => 'Engagements et mise en relation'],
     ],
 
+    // Adresse qui reçoit les alertes internes (nouvelle réservation, paiement, message). Repli : e-mail de contact du site.
+    'admin_notification_email' => env('ADMIN_NOTIFICATION_EMAIL', env('ADMIN_EMAIL')),
+
     // Anti-spam : délai minimal (secondes) entre l'affichage d'un formulaire et son envoi.
     'honeypot_min_seconds' => 3,
 
@@ -35,6 +38,7 @@ return [
         'season_label' => 'Saison 1 · '.date('Y'),     // hypothèse : « Saison [N] · [Année] »
         'cancellation_days' => 3,                      // hypothèse : « Annulation gratuite jusqu'à [N] jours »
         'service_fee_fcfa' => 0,                       // hypothèse : « Frais de service [0] FCFA »
+        'payment_hold_hours' => 48,                    // libère la place d'une réservation non payée après N h (0 = jamais)
         'contact_phone' => '',
         'contact_email' => '',
         'contact_address' => '',
