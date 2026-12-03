@@ -23,6 +23,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
 
+        // Le webhook est appelé par FedaPay (pas de session) : il est authentifié par la signature X-FEDAPAY-SIGNATURE.
+        $middleware->validateCsrfTokens(except: ['webhooks/fedapay']);
+
         $middleware->append(SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
