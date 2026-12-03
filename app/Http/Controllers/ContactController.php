@@ -8,6 +8,7 @@ use App\Http\Requests\ContactRequest;
 use App\Models\ContactMessage;
 use App\Models\Dinner;
 use App\Models\Faq;
+use App\Services\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -34,13 +35,15 @@ class ContactController extends Controller
         ]);
     }
 
-    public function store(ContactRequest $request): RedirectResponse
+    public function store(ContactRequest $request, NotificationService $notifications): RedirectResponse
     {
-        ContactMessage::create([
+        $message = ContactMessage::create([
             ...$request->validated(),
             'source' => MessageSource::Contact,
             'ip_address' => $request->ip(),
         ]);
+
+        $notifications->contactReceived($message);
 
         return redirect()->to(route('contact.show').'#formulaire-contact')
             ->with('status', 'Merci, votre message a bien été envoyé. Nous vous répondons sous 48 heures.');
