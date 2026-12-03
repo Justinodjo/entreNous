@@ -4,20 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\ReservationException;
 use App\Http\Requests\StoreReservationRequest;
-use App\Mail\ReservationReceived;
 use App\Models\Dinner;
 use App\Models\Reservation;
+use App\Services\NotificationService;
 use App\Services\ReservationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class ReservationController extends Controller
 {
-    public function __construct(private readonly ReservationService $reservations)
-    {
+    public function __construct(
+        private readonly ReservationService $reservations,
+        private readonly NotificationService $notifications,
+    ) {
     }
 
     public function create(Request $request): View|RedirectResponse
@@ -49,12 +50,8 @@ class ReservationController extends Controller
             return back()->withInput()->withErrors(['form' => $e->getMessage()]);
         }
 
-        // L'échec d'envoi de l'e-mail ne doit jamais annuler une réservation déjà enregistrée.
-        try {
-            Mail::to($reservation->email)->send(new ReservationReceived($reservation));
-        } catch (\Throwable $e) {
-            report($e);
-        }
+        // L'échec d'envoi d'un e-mail ne doit jamais annuler une réservation déjà enregistrée (géré par NotificationService).
+        $this->notifications->reservationReceived($reservation->load('dinner'));
 
         return redirect()->route('reservations.show', [$reservation->reference, $reservation->access_token]);
     }
@@ -75,9 +72,14 @@ class ReservationController extends Controller
         $reservation = $this->find($reference, $token);
 
         try {
-            $this->reservations->cancel($reservation, byGuest: true);
+            $wasCancelled = $reservation->isCancelled();
+            $reservation = $this->reservations->cancel($reservation, byGuest: true);
         } catch (ReservationException $e) {
             return back()->withErrors(['form' => $e->getMessage()]);
+        }
+
+        if (! $wasCancelled) {
+            $this->notifications->reservationCancelled($reservation->load('dinner'));
         }
 
         return back()->with('status', 'Votre réservation a bien été annulée.');
