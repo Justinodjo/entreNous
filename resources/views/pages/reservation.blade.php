@@ -53,12 +53,14 @@
 @error('payment_method')<span class="field__error" role="alert">{{ $message }}</span>@enderror
 <div class="pay-note">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E1260" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-Votre place est retenue dès la réservation. Les instructions de règlement vous sont envoyées par e-mail.
+Votre place est retenue dès la réservation. Vous réglez ensuite en ligne (MTN MoMo, Moov Money ou carte) depuis votre page de réservation.
 </div>
 </fieldset>
 
 <label class="consent"><input type="checkbox" name="confidentiality" value="1" @checked(old('confidentiality'))>Je m'engage à respecter la confidentialité des échanges : ce qui se dit à table reste entre nous.</label>
 @error('confidentiality')<span class="field__error" role="alert">{{ $message }}</span>@enderror
+
+<label class="consent"><input type="checkbox" name="contact_consent" value="1" @checked(old('contact_consent'))>J'accepte de recevoir par SMS et WhatsApp la confirmation et le rappel de ma réservation (facultatif).</label>
 
 <button type="submit" class="btn btn--red btn--submit">Confirmer ma réservation</button>
 </form>
