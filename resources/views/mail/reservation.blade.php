@@ -10,8 +10,8 @@
 <li>N° de réservation : <strong>{{ $reservation->reference }}</strong></li>
 <li>Montant à régler : {{ number_format($reservation->total_fcfa, 0, ',', ' ') }} FCFA ({{ $reservation->payment_method->label() }})</li>
 </ul>
-<p>Les instructions de règlement vous seront communiquées par notre équipe. Votre réservation sera confirmée à réception du paiement.</p>
-<p><a href="{{ $url }}" style="color: #E5262D">Consulter ou annuler ma réservation</a></p>
+<p>Votre place est retenue. Pour la confirmer, réglez en ligne (MTN MoMo, Moov Money ou carte) depuis votre page de réservation : elle sera confirmée dès réception du paiement.</p>
+<p><a href="{{ $url }}" style="color: #E5262D">Payer, consulter ou annuler ma réservation</a></p>
 <p>À très vite,<br>L'équipe Entre nous · Dîner privé</p>
 </body>
 </html>
