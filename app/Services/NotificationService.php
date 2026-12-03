@@ -20,6 +20,12 @@ use Throwable;
  */
 class NotificationService
 {
+    public function __construct(
+        private readonly ClientMessenger $messenger,
+        private readonly PushService $push,
+    ) {
+    }
+
     public function reservationReceived(Reservation $reservation): void
     {
         $this->send($reservation->email, new ReservationReceived($reservation));
@@ -28,11 +34,15 @@ class NotificationService
             'Dîner : '.$reservation->dinner->title.' · '.$reservation->dinner->formattedDateTime(),
             'Montant : '.number_format($reservation->total_fcfa, 0, ',', ' ').' FCFA · '.$reservation->payment_method->label(),
         ], route('admin.reservations.show', $reservation));
+        $this->push->toTeam('Nouvelle réservation', $reservation->fullName().' · '.$reservation->dinner->title, route('admin.reservations.show', $reservation), 'reservation');
     }
 
     public function paymentConfirmed(Reservation $reservation): void
     {
         $this->send($reservation->email, new ReservationConfirmed($reservation));
+        $this->messenger->paymentConfirmed($reservation);
+        $this->push->toReservation($reservation, 'Place confirmée', 'Paiement reçu : votre place pour le dîner est confirmée.', 'paiement');
+        $this->push->toTeam('Paiement reçu', $reservation->fullName().' · '.number_format($reservation->total_fcfa, 0, ',', ' ').' FCFA', route('admin.reservations.show', $reservation), 'paiement');
         $this->admin('Paiement reçu '.$reservation->reference, [
             $reservation->fullName().' a payé '.number_format($reservation->total_fcfa, 0, ',', ' ').' FCFA. La réservation est confirmée.',
         ], route('admin.reservations.show', $reservation));
@@ -41,6 +51,15 @@ class NotificationService
     public function reservationCancelled(Reservation $reservation): void
     {
         $this->send($reservation->email, new ReservationCancelled($reservation));
+        $this->messenger->cancelled($reservation);
+        $this->push->toReservation($reservation, 'Réservation annulée', 'Votre réservation '.$reservation->reference.' a été annulée.', 'annulation');
+    }
+
+    /** Rappel envoyé aux convives confirmés avant le dîner (SMS, WhatsApp, push). */
+    public function reminder(Reservation $reservation): void
+    {
+        $this->messenger->reminder($reservation);
+        $this->push->toReservation($reservation, 'Rappel : votre dîner approche', ($reservation->dinner->formattedDateTime() ?: 'Bientôt').' · '.$reservation->dinner->venueLine(), 'rappel');
     }
 
     /** Paiement approuvé alors que la réservation était déjà annulée : l'équipe doit rembourser. */
@@ -50,6 +69,7 @@ class NotificationService
             'Un paiement de '.number_format($reservation->total_fcfa, 0, ',', ' ').' FCFA a été reçu pour une réservation déjà annulée ('.$reservation->fullName().', '.$reservation->email.').',
             'Aucune confirmation n\'a été envoyée au client : remboursez-le puis marquez la réservation comme remboursée.',
         ], route('admin.reservations.show', $reservation));
+        $this->push->toTeam('Remboursement à traiter', $reservation->reference.' : paiement reçu sur une réservation annulée', route('admin.reservations.show', $reservation), 'alerte');
     }
 
     /** Paiement dont le montant ne correspond pas à la réservation : vérification manuelle. */
@@ -59,6 +79,7 @@ class NotificationService
             'Montant attendu : '.number_format($reservation->total_fcfa, 0, ',', ' ').' FCFA, montant reçu : '.number_format($paid, 0, ',', ' ').' FCFA.',
             'La réservation n\'a pas été confirmée automatiquement.',
         ], route('admin.reservations.show', $reservation));
+        $this->push->toTeam('Paiement à vérifier', $reservation->reference.' : montant inattendu', route('admin.reservations.show', $reservation), 'alerte');
     }
 
     public function contactReceived(ContactMessage $message): void
@@ -67,6 +88,7 @@ class NotificationService
             $message->name.($message->company ? ' · '.$message->company : '').($message->email ? ' · '.$message->email : '').($message->phone ? ' · '.$message->phone : ''),
             $message->message,
         ], route('admin.messages.show', $message), 'Lire et répondre');
+        $this->push->toTeam('Nouveau message', $message->name.' · '.$message->subject->label(), route('admin.messages.show', $message), 'message');
 
         if ($message->email) {
             $this->send($message->email, new ContactAcknowledgement($message));
