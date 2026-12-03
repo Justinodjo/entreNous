@@ -21,7 +21,7 @@ class Reservation extends Model
         'reference', 'dinner_id', 'first_name', 'last_name', 'job_title', 'company', 'phone', 'email',
         'challenge', 'dietary_notes', 'payment_method', 'payment_status', 'status',
         'price_fcfa', 'service_fee_fcfa', 'total_fcfa', 'access_token',
-        'confidentiality_accepted_at', 'confirmed_at', 'cancelled_at', 'admin_notes',
+        'confidentiality_accepted_at', 'contact_consent', 'reminder_sent_at', 'confirmed_at', 'cancelled_at', 'admin_notes',
     ];
 
     protected $hidden = ['access_token'];
@@ -33,6 +33,8 @@ class Reservation extends Model
             'payment_status' => PaymentStatus::class,
             'status' => ReservationStatus::class,
             'confidentiality_accepted_at' => 'datetime',
+            'contact_consent' => 'boolean',
+            'reminder_sent_at' => 'datetime',
             'confirmed_at' => 'datetime',
             'cancelled_at' => 'datetime',
         ];
