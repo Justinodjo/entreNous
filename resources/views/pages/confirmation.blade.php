@@ -19,7 +19,7 @@
 @else
 <div class="thanks__script">Merci</div>
 <h1 class="h1-thanks">Votre place est réservée</h1>
-<p>Un message de confirmation vous est envoyé par e-mail. Nous avons hâte de vous recevoir à notre table.</p>
+<p>Un message vous est envoyé par e-mail.@unless ($paid) Réglez en ligne pour confirmer votre place.@endunless Nous avons hâte de vous recevoir à notre table.</p>
 @endif
 </div>
 </section>
@@ -36,6 +36,13 @@
 <dt>N° de réservation</dt><dd>{{ $reservation->reference }}</dd>
 <dt>{{ $paid ? 'Montant payé' : 'Montant à régler' }}</dt><dd>{{ number_format($reservation->total_fcfa, 0, ',', ' ') }} FCFA · {{ $reservation->payment_method->label() }}</dd>
 </dl>
+@unless ($cancelled || $paid)
+<form class="done__actions" method="POST" action="{{ route('reservations.pay', [$reservation->reference, $reservation->access_token]) }}">
+@csrf
+<button type="submit" class="btn btn--red btn--sm2">Payer maintenant</button>
+</form>
+<p class="done__cancel-note">Paiement sécurisé par FedaPay : MTN Mobile Money, Moov Money ou carte bancaire. Votre place est confirmée dès réception du paiement.</p>
+@endunless
 @unless ($cancelled)
 <div class="done__actions">
 <a class="btn btn--red btn--sm2" href="{{ route('reservations.calendar', [$reservation->reference, $reservation->access_token]) }}">Ajouter à mon agenda</a>
