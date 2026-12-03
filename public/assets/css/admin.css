@@ -7,10 +7,17 @@ body.admin{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);backgrou
 .hp{position:absolute;left:-9999px}
 .shell{display:flex;flex-direction:column;min-height:100vh}
 .side{background:var(--navy);color:#fff;padding:16px}
-.side__brand{display:block;margin-bottom:12px}
+.side__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.side__brand{display:block}
+.side__toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:transparent;color:#fff;cursor:pointer}
+.side__toggle:hover{background:rgba(255,255,255,.14)}
+.side__icon--close{display:none}
+.side.is-open .side__icon--open{display:none}
+.side.is-open .side__icon--close{display:block}
+.side__menu{display:block}
 .side__brand img{width:140px;height:auto;display:block}
 .side nav{display:flex;flex-wrap:wrap;gap:4px}
-.side nav a{color:#D9DBEF;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
+.side nav a{color:#D9DBEF;display:block;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
 .side nav a:hover,.side nav a[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff}
 .side__user{margin-top:12px;font-size:13px;color:#B9BCDA}
 .side__user form{display:inline}
@@ -27,11 +34,17 @@ body.admin{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);backgrou
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#FAFAFD}
-.btn{display:inline-block;font:inherit;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);text-decoration:none;cursor:pointer}
-.btn--primary{background:var(--red);border-color:var(--red);color:#fff}
-.btn--navy{background:var(--navy);color:#fff}
-.btn--danger{border-color:#B3141B;color:#B3141B}
-.btn--sm{padding:5px 12px;font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;box-sizing:border-box;font:inherit;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.admin .btn:hover{background:var(--soft);color:var(--navy)}
+.admin .btn--primary{background:var(--red);border-color:var(--red);color:#fff}
+.admin .btn--primary:hover{background:#C41A21;border-color:#C41A21;color:#fff}
+.admin .btn--navy{background:var(--navy);color:#fff}
+.admin .btn--navy:hover{background:#1B2088;border-color:#1B2088;color:#fff}
+.admin .btn--danger{border-color:#B3141B;color:#B3141B}
+.admin .btn--danger:hover{background:#B3141B;color:#fff}
+.admin .btn--sm{min-height:32px;padding:4px 12px;font-size:12px}
+.admin .btn:focus-visible,.admin a:focus-visible,.admin button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
 .inline{display:inline}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--navy)}
 .tag--ok{background:#E7F8EE;color:#0B5A2D}.tag--warn{background:#FFF4D6;color:#7A5A00}.tag--ko{background:#FDECEC;color:#8A1117}
@@ -59,4 +72,23 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
   .side{width:230px;flex:none;padding:20px}
   .side nav{flex-direction:column}
   .main{padding:28px 32px}
+}
+
+.icon{display:inline-block;vertical-align:-3px}
+
+@media (max-width:899px){
+  .js .side__toggle{display:inline-flex}
+  .js .side__menu{display:none}
+  .js .side.is-open .side__menu{display:block}
+  .side nav{flex-direction:column}
+  .side nav a{padding:12px}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  .main h1{font-size:26px}
+  .bar{gap:10px}
+}
+@media (max-width:479px){
+  .main{padding:16px}
+  .card{padding:16px}
+  .dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:10px}
+  .filters{flex-direction:column;align-items:stretch}
 }
