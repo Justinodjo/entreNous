@@ -3,6 +3,9 @@
 namespace App\Providers;
 
 use App\Contracts\PaymentGateway;
+use App\Contracts\PushGateway;
+use App\Contracts\SmsGateway;
+use App\Contracts\WhatsAppGateway;
 use App\Models\Dinner;
 use App\Models\Reservation;
 use App\Models\Setting;
@@ -11,6 +14,9 @@ use App\Policies\DinnerPolicy;
 use App\Policies\ReservationPolicy;
 use App\Policies\UserPolicy;
 use App\Services\FedaPayGateway;
+use App\Services\MinishlinkPushGateway;
+use App\Services\TwilioSmsGateway;
+use App\Services\WhatsAppCloudGateway;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -24,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(PaymentGateway::class, FedaPayGateway::class);
+        $this->app->bind(SmsGateway::class, TwilioSmsGateway::class);
+        $this->app->bind(WhatsAppGateway::class, WhatsAppCloudGateway::class);
+        $this->app->bind(PushGateway::class, MinishlinkPushGateway::class);
     }
 
     public function boot(): void
