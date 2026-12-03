@@ -189,7 +189,8 @@ main{display:block;overflow-x:hidden}
 .quote figcaption{font-size:14px;color:var(--muted)}
 
 /* ---------- Lettre ---------- */
-.letter{padding:0 24px 56px}
+.letter{padding:48px 24px 56px}
+.quotes + .letter{padding-top:0}
 .letter__card{position:relative;overflow:hidden;max-width:1200px;margin:0 auto;background:var(--navy);color:#fff;border-radius:24px;padding:40px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
 .blob--letter{left:-70px;bottom:-90px;width:200px;height:190px;border-radius:50% 50% 46% 54%/52% 48% 52% 48%}
 .drop--letter{right:36px;top:-14px;width:38px;height:38px;border-radius:0 50% 50% 50%;transform:rotate(40deg)}
@@ -437,7 +438,7 @@ main{display:block;overflow-x:hidden}
   .next__card{padding:40px}.next__program{padding:36px}
   .sectors__inner{padding:72px 24px}
   .banner{height:400px}.banner__text{font-size:44px}.banner__badge{width:180px}
-  .letter__card{padding:48px 40px}.letter{padding-bottom:72px}
+  .letter__card{padding:48px 40px}.letter{padding-top:64px;padding-bottom:72px}
   .page-hero__inner{padding:64px 24px 56px}
   .list{padding:48px 24px 72px}
   .detail{padding:56px 24px 72px;gap:40px}
@@ -492,7 +493,7 @@ main{display:block;overflow-x:hidden}
   .sectors__head{margin-bottom:40px}
   .banner{height:460px}.banner__text{font-size:52px}.banner__badge{width:200px}
   .quotes{padding:96px 24px}.quote blockquote{font-size:21px}
-  .letter{padding-bottom:96px}.letter__card{padding:64px 56px}
+  .letter{padding-top:80px;padding-bottom:96px}.letter__card{padding:64px 56px}
   .letter__text,.letter__form{flex-basis:420px}.letter__form{flex-basis:380px}
   .footer__grid{padding:56px 24px 40px}.footer__logo{width:170px}
   .page-hero__inner{padding:72px 24px 64px}.page-hero__inner--tem{padding:80px 24px 72px}
@@ -555,3 +556,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .hero__media{max-height:420px}
   .hero__text,.hero__media{flex-basis:100%}
 }
+
+/* ---------- Mobile : formes décoratives qui masquaient du texte, espacement sous le bandeau ---------- */
+@media (max-width:767px){
+  .blob--hero-a{left:auto;right:-110px;top:-150px;width:250px;height:240px}
+  .blob__shine--a{left:50px;bottom:45px;width:80px;height:24px}
+  .blob--letter{width:120px;height:110px;left:-40px;bottom:-50px}
+}
+@media (min-width:768px){.quotes + .letter{padding-top:0}}
