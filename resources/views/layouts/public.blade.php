@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', 'Entre nous · Dîner privé')</title>
 <meta name="description" content="@yield('description', 'Un dîner privé qui rassemble des professionnels d\'un même secteur autour d\'une table unique.')">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;family=Yellowtail&amp;display=swap" rel="stylesheet">
