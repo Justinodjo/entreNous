@@ -44,6 +44,13 @@
 <p class="done__cancel-note">Paiement sécurisé par FedaPay : MTN Mobile Money, Moov Money ou carte bancaire. Votre place est confirmée dès réception du paiement.</p>
 @endunless
 @unless ($cancelled)
+@if (config('services.webpush.public_key'))
+<div class="done__push">
+<button type="button" class="btn btn--outline btn--sm3" data-push-subscribe data-vapid-key="{{ config('services.webpush.public_key') }}" data-push-url="{{ route('reservations.push', [$reservation->reference, $reservation->access_token]) }}" data-sw-url="{{ asset('sw.js') }}" data-csrf="{{ csrf_token() }}">Activer les notifications</button>
+<p class="done__cancel-note" data-push-status></p>
+</div>
+<script src="{{ asset('assets/js/push.js') }}" defer></script>
+@endif
 <div class="done__actions">
 <a class="btn btn--red btn--sm2" href="{{ route('reservations.calendar', [$reservation->reference, $reservation->access_token]) }}">Ajouter à mon agenda</a>
 @if ($mapQuery !== '')<a class="btn btn--outline btn--sm3" href="https://www.google.com/maps/search/?api=1&query={{ $mapQuery }}" target="_blank" rel="noopener">Itinéraire</a>@endif
