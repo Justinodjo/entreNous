@@ -67,6 +67,7 @@ class ReservationService
                 'total_fcfa' => $dinner->price_fcfa + $fee,
                 'access_token' => Str::random(40),
                 'confidentiality_accepted_at' => now(),
+                'contact_consent' => (bool) ($data['contact_consent'] ?? false),
             ]);
 
             // Référence unique lisible, dérivée de la clé primaire : EN-0001, EN-0002, ...
