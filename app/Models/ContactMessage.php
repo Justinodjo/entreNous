@@ -15,7 +15,7 @@ class ContactMessage extends Model
     use HasFactory;
 
     protected $fillable = [
-        'source', 'subject', 'name', 'email', 'phone', 'company', 'message', 'status', 'ip_address',
+        'source', 'subject', 'name', 'email', 'phone', 'company', 'message', 'reply_body', 'replied_at', 'replied_by', 'status', 'ip_address',
     ];
 
     protected function casts(): array
@@ -24,6 +24,7 @@ class ContactMessage extends Model
             'source' => MessageSource::class,
             'subject' => ContactSubject::class,
             'status' => MessageStatus::class,
+            'replied_at' => 'datetime',
         ];
     }
 }
