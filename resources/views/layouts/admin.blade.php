@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <script>document.documentElement.classList.add('js')</script>
 <title>@yield('title', 'Administration') · Entre nous</title>
-<link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}?v={{ filemtime(public_path('assets/css/admin.css')) }}">
 </head>
 <body class="admin">
 <div class="shell">
@@ -55,9 +55,9 @@
 @yield('content')
 </main>
 </div>
-<script src="{{ asset('assets/js/admin.js') }}" defer></script>
+<script src="{{ asset('assets/js/admin.js') }}?v={{ filemtime(public_path('assets/js/admin.js')) }}" defer></script>
 @if (config('services.webpush.public_key'))
-<script src="{{ asset('assets/js/push.js') }}" defer></script>
+<script src="{{ asset('assets/js/push.js') }}?v={{ filemtime(public_path('assets/js/push.js')) }}" defer></script>
 @endif
 </body>
 </html>
