@@ -14,3 +14,23 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   window.matchMedia('(min-width: 900px)').addEventListener('change', function (e) { if (e.matches) { setOpen(false); } });
 });
+
+
+// Tableaux : chaque cellule reçoit le libellé de sa colonne (cartes sur mobile, voir admin.css).
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.table-wrap table').forEach(function (table) {
+    var firstTh = table.querySelector('th');
+    if (!firstTh) { return; }
+    var headRow = firstTh.parentElement;
+    headRow.classList.add('row-head');
+    var heads = Array.prototype.map.call(headRow.children, function (th) { return th.textContent.trim(); });
+    table.querySelectorAll('tr').forEach(function (row) {
+      if (row === headRow) { return; }
+      Array.prototype.forEach.call(row.children, function (cell, i) {
+        if (cell.tagName !== 'TD') { return; }
+        if (cell.hasAttribute('colspan')) { cell.classList.add('cell-empty'); return; }
+        if (heads[i]) { cell.setAttribute('data-label', heads[i]); } else { cell.classList.add('cell-actions'); }
+      });
+    });
+  });
+});
