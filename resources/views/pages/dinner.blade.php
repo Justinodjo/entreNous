@@ -75,7 +75,8 @@
 @else
 <span class="badge badge--red badge--lg">Plus que {{ $left }} place{{ $left > 1 ? 's' : '' }}</span>
 @endif
-<div class="booking__price"><span class="gold">{{ $dinner->formattedPrice() }}</span> FCFA</div>
+<div class="booking__price"><span class="gold">{{ $dinner->formattedCurrentPrice() }}</span> FCFA</div>
+@if ($dinner->earlyBirdNote())<div class="booking__early">{{ $dinner->earlyBirdNote() }}</div>@endif
 <div class="booking__note">par convive · dîner, dégustation et boissons</div>
 <div class="booking__rule"></div>
 <div class="booking__facts">
