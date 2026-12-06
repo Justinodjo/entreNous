@@ -6,6 +6,7 @@ use App\Enums\DinnerStatus;
 use App\Models\Dinner;
 use App\Models\Sector;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class DinnerController extends Controller
@@ -20,7 +21,33 @@ class DinnerController extends Controller
             ->with(['sector', 'partner'])->withSeatsTaken()
             ->orderBy('starts_at')->get();
 
-        return view('pages.dinners', compact('sectors', 'current', 'dinners'));
+        $calendar = $this->seasonCalendar();
+
+        return view('pages.dinners', compact('sectors', 'current', 'dinners', 'calendar'));
+    }
+
+    /**
+     * Calendrier de la saison (config entrenous.season_calendar) : chaque édition renvoie vers son dîner publié, s'il existe.
+     *
+     * @return list<array{month: string, label: string, day: string|null, dinner: Dinner|null}>
+     */
+    private function seasonCalendar(): array
+    {
+        $upcoming = Dinner::published()->upcoming()->with('sector')->orderBy('starts_at')->get();
+
+        return collect(config('entrenous.season_calendar'))->map(function (array $edition) use ($upcoming) {
+            $date = $edition['date'] ? Carbon::parse($edition['date'])->locale('fr') : null;
+
+            $dinner = $upcoming->first(fn (Dinner $d) => $d->sector?->slug === $edition['sector']
+                && ($date === null || $d->starts_at->isSameMonth($date)));
+
+            return [
+                'month' => $date ? ucfirst($date->translatedFormat('F Y')) : 'Date à venir',
+                'label' => $edition['label'],
+                'day' => $date ? ucfirst($date->translatedFormat('l j F')) : null,
+                'dinner' => $dinner,
+            ];
+        })->all();
     }
 
     public function show(Dinner $dinner): View
