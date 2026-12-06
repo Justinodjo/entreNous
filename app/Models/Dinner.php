@@ -19,7 +19,7 @@ class Dinner extends Model
 
     protected $fillable = [
         'sector_id', 'partner_id', 'title', 'title_accent', 'slug', 'headline', 'intro',
-        'chef_name', 'starts_at', 'capacity', 'price_fcfa', 'status', 'audience', 'program',
+        'chef_name', 'starts_at', 'capacity', 'price_fcfa', 'early_bird_price_fcfa', 'early_bird_until', 'status', 'audience', 'program',
         'recap', 'attendees_count', 'cover_image',
     ];
 
@@ -32,6 +32,8 @@ class Dinner extends Model
             'program' => 'array',
             'capacity' => 'integer',
             'price_fcfa' => 'integer',
+            'early_bird_price_fcfa' => 'integer',
+            'early_bird_until' => 'date',
             'attendees_count' => 'integer',
         ];
     }
@@ -136,9 +138,42 @@ class Dinner extends Model
             : 'Date à confirmer';
     }
 
+    /** Prix normal (hors early bird). */
     public function formattedPrice(): string
     {
         return number_format($this->price_fcfa, 0, ',', ' ');
+    }
+
+    /** Le tarif early bird est valable jusqu'à la fin de la journée indiquée (heure du Bénin, UTC+1). */
+    public function earlyBirdActive(): bool
+    {
+        if ($this->early_bird_price_fcfa === null || $this->early_bird_until === null) {
+            return false;
+        }
+
+        $deadline = \Illuminate\Support\Carbon::parse($this->early_bird_until->toDateString(), 'Africa/Porto-Novo')->endOfDay();
+
+        return now()->lte($deadline);
+    }
+
+    /** Prix à payer aujourd'hui : early bird tant qu'il est valable, prix normal ensuite. */
+    public function currentPrice(): int
+    {
+        return $this->earlyBirdActive() ? (int) $this->early_bird_price_fcfa : (int) $this->price_fcfa;
+    }
+
+    public function formattedCurrentPrice(): string
+    {
+        return number_format($this->currentPrice(), 0, ',', ' ');
+    }
+
+    public function earlyBirdNote(): ?string
+    {
+        if (! $this->earlyBirdActive()) {
+            return null;
+        }
+
+        return 'Tarif early bird jusqu\'au '.$this->early_bird_until->copy()->locale('fr')->translatedFormat('j F').' · puis '.$this->formattedPrice().' FCFA';
     }
 
     public function venueLine(): string
