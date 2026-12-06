@@ -11,7 +11,7 @@
 <div class="nav__links" id="menu-principal">
 <a href="{{ route('home') }}#concept">Le concept</a>
 <a href="{{ route('dinners.index') }}" @if(request()->routeIs('dinners.*')) aria-current="page" @endif>Les dîners</a>
-<a href="{{ route('testimonials.index') }}" @if(request()->routeIs('testimonials.*')) aria-current="page" @endif>Ils étaient à table</a>
+@if (\App\Models\Setting::bool('testimonials_enabled'))<a href="{{ route('testimonials.index') }}" @if(request()->routeIs('testimonials.*')) aria-current="page" @endif>Ils étaient à table</a>@endif
 <a href="{{ route('partners.index') }}" @if(request()->routeIs('partners.*')) aria-current="page" @endif>Restaurants &amp; partenaires</a>
 <a href="{{ route('contact.show') }}" @if(request()->routeIs('contact.*')) aria-current="page" @endif>Contact</a>
 <a class="btn btn--red nav__cta-menu" href="{{ route('reservations.create') }}">Réserver ma place</a>
