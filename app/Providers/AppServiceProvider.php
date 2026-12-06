@@ -58,6 +58,7 @@ class AppServiceProvider extends ServiceProvider
                 'location' => Setting::get('contact_location'),
                 'linkedin' => Setting::get('social_linkedin'),
                 'instagram' => Setting::get('social_instagram'),
+                'facebook' => Setting::get('social_facebook'),
                 'whatsapp' => Setting::get('social_whatsapp'),
                 'cancellation_days' => Setting::int('cancellation_days'),
                 'service_fee' => Setting::int('service_fee_fcfa'),
