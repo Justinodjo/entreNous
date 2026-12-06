@@ -84,9 +84,10 @@ Votre place est retenue dès la réservation. Vous réglez ensuite en ligne (MTN
 <div>{{ $dinner->venueLine() }}</div>
 </div>
 <div class="recap__rule" aria-hidden="true"><span></span><i></i><span></span></div>
-<div class="recap__row"><span>1 place</span><span>{{ $dinner->formattedPrice() }} FCFA</span></div>
+<div class="recap__row"><span>1 place</span><span>{{ $dinner->formattedCurrentPrice() }} FCFA</span></div>
+@if ($dinner->earlyBirdNote())<div class="recap__row recap__row--muted"><span>{{ $dinner->earlyBirdNote() }}</span></div>@endif
 <div class="recap__row recap__row--muted"><span>Frais de service</span><span>{{ number_format($site['service_fee'], 0, ',', ' ') }} FCFA</span></div>
-<div class="recap__total"><span>Total</span><span class="gold">{{ number_format($dinner->price_fcfa + $site['service_fee'], 0, ',', ' ') }} FCFA</span></div>
+<div class="recap__total"><span>Total</span><span class="gold">{{ number_format($dinner->currentPrice() + $site['service_fee'], 0, ',', ' ') }} FCFA</span></div>
 <div class="recap__cancel">Annulation gratuite jusqu'à {{ $site['cancellation_days'] }} jour{{ $site['cancellation_days'] > 1 ? 's' : '' }} avant le dîner.</div>
 </aside>
 </section>
