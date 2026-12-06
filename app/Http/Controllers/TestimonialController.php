@@ -6,14 +6,23 @@ use App\Enums\TestimonialStatus;
 use App\Http\Requests\TestimonialRequest;
 use App\Models\Dinner;
 use App\Models\Sector;
+use App\Models\Setting;
 use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class TestimonialController extends Controller
 {
+    /** La rubrique est masquée tant que le réglage « testimonials_enabled » est désactivé (design conservé). */
+    private function ensureEnabled(): void
+    {
+        abort_unless(Setting::bool('testimonials_enabled'), 404);
+    }
+
     public function index(): View
     {
+        $this->ensureEnabled();
+
         $pastDinners = Dinner::published()->past()
             ->with(['sector', 'partner'])->withSeatsTaken()
             ->orderByDesc('starts_at')->limit(6)->get();
@@ -25,11 +34,15 @@ class TestimonialController extends Controller
 
     public function create(): View
     {
+        $this->ensureEnabled();
+
         return view('pages.testimonial-form', ['sectors' => Sector::ordered()->get()]);
     }
 
     public function store(TestimonialRequest $request): RedirectResponse
     {
+        $this->ensureEnabled();
+
         // Un témoignage soumis est toujours « en attente » : il n'est publié qu'après modération.
         Testimonial::create([
             ...$request->validated(),
