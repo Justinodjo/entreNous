@@ -24,7 +24,7 @@ class DinnerFactory extends Factory
             'title' => $title,
             'title_accent' => 'à table',
             'slug' => Str::slug($title).'-'.fake()->unique()->numberBetween(1, 99999),
-            'headline' => 'Douze professionnels, un chef, une soirée.',
+            'headline' => 'Quinze professionnels, un chef, une soirée.',
             'intro' => fake()->paragraph(),
             'chef_name' => fake()->name(),
             'starts_at' => now()->addDays(30)->setTime(19, 30),
