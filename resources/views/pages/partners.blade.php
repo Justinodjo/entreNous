@@ -18,7 +18,7 @@
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0E1260" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 7h3"></path></svg>
 <h2 class="h2 h2--offer">Devenir restaurant hôte</h2>
 <ul class="ticks ticks--red">
-<li>Une table privatisée de 12 convives qualifiés</li>
+<li>Une table privatisée de 15 convives qualifiés</li>
 <li>Votre chef et votre carte mis en avant sur nos supports</li>
 <li>Une visibilité auprès de chaque secteur de la saison</li>
 </ul>
