@@ -49,7 +49,7 @@ class DemoSeeder extends Seeder
                 'partner_id' => $resto[$i % 2]->id,
                 'title' => $title,
                 'title_accent' => 'à table',
-                'headline' => 'Douze professionnels, un chef, une soirée.',
+                'headline' => 'Quinze professionnels, un chef, une soirée.',
                 'intro' => 'Venez partager vos défis du quotidien avec des pairs qui les vivent aussi, et repartez avec des solutions concrètes. Ce qui se dit à table reste entre nous.',
                 'chef_name' => 'Chef Démo',
                 'starts_at' => now()->addDays($days)->setTime(19, 30),
