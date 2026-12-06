@@ -35,7 +35,7 @@
 <div class="concept__intro">
 <div class="eyebrow eyebrow--red eyebrow--wide">Le concept</div>
 <h2 class="h2">Un secteur, une table, des solutions.</h2>
-<p class="body-lg">Chaque édition réunit une douzaine de pairs d'un même métier, un chef et un hôte. Ce qui se dit à table reste <em class="serif">entre nous</em> : c'est la promesse de confiance du format.</p>
+<p class="body-lg">Chaque édition réunit une quinzaine de pairs d'un même métier, un chef et un hôte. Ce qui se dit à table reste <em class="serif">entre nous</em> : c'est la promesse de confiance du format.</p>
 </div>
 <div class="values">
 <div class="value"><span class="value__dot" style="background: #E5262D" aria-hidden="true"></span><h3>Confiance</h3><p>Un cercle restreint et choisi, où l'on parle librement.</p></div>
@@ -58,7 +58,7 @@
 <div class="next__where">{{ $next->venueLine() }}</div>
 <div class="next__price">
 <span class="next__line"></span>
-<span class="next__figures">@if($next->isFull())<span class="gold">Complet</span>@else<span class="gold">{{ $next->seatsLeft() }}</span> place{{ $next->seatsLeft() > 1 ? 's' : '' }} · <span class="gold">{{ $next->formattedPrice() }}</span> FCFA @endif</span>
+<span class="next__figures">@if($next->isFull())<span class="gold">Complet</span>@else<span class="gold">{{ $next->seatsLeft() }}</span> place{{ $next->seatsLeft() > 1 ? 's' : '' }} · <span class="gold">{{ $next->formattedCurrentPrice() }}</span> FCFA @endif</span>
 <span class="next__line"></span>
 </div>
 @if($next->isFull())
@@ -113,7 +113,7 @@
 </section>
 
 {{-- TÉMOIGNAGES --}}
-@if ($testimonials->isNotEmpty())
+@if ($testimonials->isNotEmpty() && \App\Models\Setting::bool('testimonials_enabled'))
 <section id="temoignages" class="quotes">
 <div class="eyebrow eyebrow--red eyebrow--wide eyebrow--mb">Ils étaient à table</div>
 <h2 class="h2 h2--mb">Ce qu'en disent nos convives</h2>
