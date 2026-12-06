@@ -17,6 +17,8 @@
 <x-input name="starts_at" type="datetime-local" label="Date et heure" :value="$dinner->starts_at?->format('Y-m-d\TH:i')" />
 <x-input name="capacity" type="number" label="Capacité (places)" :value="$dinner->capacity" />
 <x-input name="price_fcfa" type="number" label="Prix par convive (FCFA)" :value="$dinner->price_fcfa" />
+<x-input name="early_bird_price_fcfa" type="number" label="Prix early bird (FCFA, facultatif)" :value="$dinner->early_bird_price_fcfa" :required="false" />
+<x-input name="early_bird_until" type="date" label="Early bird valable jusqu'au (inclus)" :value="$dinner->early_bird_until?->format('Y-m-d')" :required="false" />
 <x-input name="chef_name" label="Chef" :value="$dinner->chef_name" :required="false" />
 <label class="field">Statut
 <select name="status" class="input">@foreach($statuses as $s)<option value="{{ $s->value }}" @selected(old('status', $dinner->status?->value) === $s->value)>{{ $s->label() }}</option>@endforeach</select></label>
