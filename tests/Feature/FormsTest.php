@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\MessageSource;
 use App\Enums\TestimonialStatus;
+use App\Models\Setting;
 use App\Models\ContactMessage;
 use App\Models\NewsletterSubscriber;
 use App\Models\Testimonial;
@@ -67,6 +68,7 @@ class FormsTest extends TestCase
 
     public function test_submitted_testimonial_is_pending_and_not_public(): void
     {
+        Setting::put('testimonials_enabled', '1');
         $this->post(route('testimonials.store'), $this->spamFields() + [
             'author_name' => 'Awa K.', 'author_role' => 'Directrice',
             'quote' => 'Une soirée enrichissante, des échanges sincères et utiles.',
@@ -80,6 +82,7 @@ class FormsTest extends TestCase
 
     public function test_testimonial_validation(): void
     {
+        Setting::put('testimonials_enabled', '1');
         $this->post(route('testimonials.store'), $this->spamFields() + ['author_name' => '', 'author_role' => '', 'quote' => 'trop court'])
             ->assertSessionHasErrors(['author_name', 'author_role', 'quote']);
     }
