@@ -13,7 +13,12 @@
 <x-input name="contact_location" label="Ville, pays (page Contact)" :value="$values['contact_location']" :required="false" />
 <x-input name="social_linkedin" type="url" label="Lien LinkedIn" :value="$values['social_linkedin']" :required="false" />
 <x-input name="social_instagram" type="url" label="Lien Instagram" :value="$values['social_instagram']" :required="false" />
+<x-input name="social_facebook" type="url" label="Lien Facebook" :value="$values['social_facebook']" :required="false" />
 <x-input name="social_whatsapp" type="url" label="Lien WhatsApp" :value="$values['social_whatsapp']" :required="false" />
+<div class="field--wide">
+<input type="hidden" name="testimonials_enabled" value="0">
+<label><input type="checkbox" name="testimonials_enabled" value="1" @checked(old('testimonials_enabled', $values['testimonials_enabled']) == '1' || $values['testimonials_enabled'] === true)> Afficher la rubrique « Ils étaient à table » sur le site (menu, accueil, pages)</label>
+</div>
 <div class="field--wide"><button class="btn btn--primary" type="submit">Enregistrer</button></div>
 </form>
 @endsection
