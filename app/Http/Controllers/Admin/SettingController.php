@@ -15,7 +15,7 @@ class SettingController extends Controller
     public const KEYS = [
         'season_label', 'cancellation_days', 'service_fee_fcfa',
         'contact_phone', 'contact_email', 'contact_address', 'contact_location',
-        'social_linkedin', 'social_instagram', 'social_whatsapp',
+        'social_linkedin', 'social_instagram', 'social_facebook', 'social_whatsapp', 'testimonials_enabled',
     ];
 
     public function edit(): View
