@@ -566,3 +566,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (min-width:768px){.quotes + .letter{padding-top:0}}
 
 .done__push{margin:16px 0}
+
+
+/* ---------- Retours client : pied de page, calendrier, early bird ---------- */
+.footer__social{align-items:center}
+.footer .footer__icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.5);border-radius:50%;color:#fff}
+.footer .footer__icon:hover{background:#fff;color:var(--navy)}
+.calendar{max-width:760px;margin:56px auto 0;padding:0 24px}
+.calendar__list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.calendar__item{display:grid;grid-template-columns:1fr;gap:6px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.calendar__month{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.calendar__what{display:grid;gap:2px}
+.calendar__what strong{font-family:var(--serif);font-size:19px;color:var(--navy);font-weight:500}
+.calendar__what span{font-size:14px;color:var(--muted)}
+.calendar__soon{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (min-width:640px){.calendar__item{grid-template-columns:150px 1fr auto;gap:18px}}
+.booking__early{margin-top:6px;font-size:13px;color:#fff;opacity:.9}
+.dcard small{opacity:.8}
