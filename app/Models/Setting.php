@@ -43,6 +43,11 @@ class Setting extends Model
         return (int) static::get($key, $default);
     }
 
+    public static function bool(string $key): bool
+    {
+        return filter_var(static::get($key), FILTER_VALIDATE_BOOLEAN);
+    }
+
     public static function put(string $key, ?string $value): void
     {
         static::updateOrCreate(['key' => $key], ['value' => $value]);
