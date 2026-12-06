@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Setting;
 use App\Models\Dinner;
 use App\Models\Faq;
 use App\Models\Partner;
@@ -21,7 +22,7 @@ class PublicPagesTest extends TestCase
 
         foreach ([
             route('home'), route('dinners.index'), route('dinners.show', $dinner), route('reservations.create'),
-            route('partners.index'), route('testimonials.index'), route('testimonials.create'),
+            route('partners.index'),
             route('contact.show'), route('legal.notice'), route('legal.privacy'),
         ] as $url) {
             $this->get($url)->assertOk();
@@ -96,6 +97,7 @@ class PublicPagesTest extends TestCase
 
     public function test_testimonials_page_only_shows_approved_ones(): void
     {
+        Setting::put('testimonials_enabled', '1');
         Testimonial::factory()->approved()->create(['quote' => 'Citation publiée visible par tous les visiteurs.']);
         Testimonial::factory()->create(['quote' => 'Citation en attente de modération.']);
 
