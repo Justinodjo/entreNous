@@ -9,7 +9,7 @@
 <div class="page-hero__inner">
 <div class="eyebrow eyebrow--cyan eyebrow--wide">{{ $site['season'] }}</div>
 <h1 class="display display--md">Les dîners <span class="script script--yellow">de la saison</span></h1>
-<p class="lead">Un secteur par soirée, douze places par table. Choisissez la vôtre.</p>
+<p class="lead">Un secteur par soirée, quinze places par table. Choisissez la vôtre.</p>
 </div>
 </section>
 
@@ -41,7 +41,7 @@
 <div class="dcard__body">
 <div class="dcard__when">{{ $dinner->formattedDateTime() }}</div>
 <div>{{ $dinner->venueLine() }}</div>
-<div>@if($dinner->isFull())Liste d'attente ouverte @else{{ $dinner->formattedPrice() }} FCFA @endif</div>
+<div>@if($dinner->isFull())Liste d'attente ouverte @else{{ $dinner->formattedCurrentPrice() }} FCFA @if($dinner->earlyBirdActive())<small>(early bird)</small>@endif @endif</div>
 </div>
 <div class="dcard__foot">
 @if ($dinner->isFull())
@@ -54,6 +54,20 @@
 @empty
 <p class="list__empty">Aucun dîner n'est programmé pour ce secteur pour le moment. <a href="{{ route('contact.show', ['subject' => 'sector_proposal']) }}">Dites-nous ce qui vous intéresse.</a></p>
 @endforelse
+</div>
+
+<div class="calendar" aria-labelledby="calendrier">
+<div class="eyebrow eyebrow--red eyebrow--wide">{{ $site['season'] }}</div>
+<h2 class="h2 h2--sm" id="calendrier">Le calendrier <span class="script script--red">des éditions</span></h2>
+<ol class="calendar__list">
+@foreach ($calendar as $edition)
+<li class="calendar__item">
+<div class="calendar__month">{{ $edition['month'] }}</div>
+<div class="calendar__what"><strong>{{ $edition['label'] }}</strong><span>{{ $edition['day'] ? $edition['day'].' · 19 h 30' : 'Date communiquée prochainement' }}</span></div>
+@if ($edition['dinner'])<a class="btn btn--red btn--sm" href="{{ route('dinners.show', $edition['dinner']) }}">Réserver</a>@else<span class="calendar__soon">Bientôt</span>@endif
+</li>
+@endforeach
+</ol>
 </div>
 
 <div class="rule rule--list" aria-hidden="true"><span></span><i></i><span></span></div>
