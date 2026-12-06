@@ -23,6 +23,8 @@ class SettingsRequest extends FormRequest
             'contact_location' => ['nullable', 'string', 'max:150'],
             'social_linkedin' => ['nullable', 'url', 'max:255'],
             'social_instagram' => ['nullable', 'url', 'max:255'],
+            'social_facebook' => ['nullable', 'url', 'max:255'],
+            'testimonials_enabled' => ['nullable', 'in:0,1'],
             'social_whatsapp' => ['nullable', 'url', 'max:255'],
         ];
     }
