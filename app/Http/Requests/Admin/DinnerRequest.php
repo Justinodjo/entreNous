@@ -29,6 +29,8 @@ class DinnerRequest extends FormRequest
             'starts_at' => ['required', 'date'],
             'capacity' => ['required', 'integer', 'min:1', 'max:200'],
             'price_fcfa' => ['required', 'integer', 'min:0', 'max:100000000'],
+            'early_bird_price_fcfa' => ['nullable', 'integer', 'min:0', 'lt:price_fcfa', 'required_with:early_bird_until'],
+            'early_bird_until' => ['nullable', 'date', 'required_with:early_bird_price_fcfa'],
             'status' => ['required', Rule::enum(DinnerStatus::class)],
             'audience' => ['nullable', 'string', 'max:2000'],
             'program' => ['nullable', 'string', 'max:2000'],
