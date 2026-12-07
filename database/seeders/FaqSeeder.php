@@ -21,8 +21,8 @@ class FaqSeeder extends Seeder
             ['Qui peut participer à un dîner ?', 'Les professionnels du secteur à l\'honneur ce soir-là : dirigeants, cadres, indépendants. Chaque table réunit des pairs.'],
             ['Que comprend le prix ?', 'Le dîner, la dégustation, les boissons et l\'animation de la soirée.'],
             ['Comment payer ?', 'Par MTN Mobile Money, Moov Money ou carte bancaire. Les instructions de règlement vous sont envoyées par e-mail après votre réservation.'],
-            ['Puis-je annuler ma réservation ?', "Oui, gratuitement jusqu'à {$days} jours avant le dîner."],
-            ['Les échanges sont-ils confidentiels ?', 'Oui. Ce qui se dit à table reste entre nous. Aucune photo de visage n\'est publiée sans votre accord écrit.'],
+        
+            ['Les échanges sont-ils confidentiels ?', 'Oui. Ce qui se dit à table reste entre nous. Uniquement les photos seront diffusées.'],
         ];
 
         foreach ($faqs as $i => [$question, $answer]) {
