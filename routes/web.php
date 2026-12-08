@@ -9,6 +9,7 @@ use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\FedaPayWebhookController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\PassController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ReservationController;
@@ -33,6 +34,9 @@ Route::get('/reservation/{reference}/{token}/agenda.ics', [ReservationController
 Route::post('/reservation/{reference}/{token}/annuler', [ReservationController::class, 'cancel'])
     ->middleware('throttle:forms')->name('reservations.cancel');
 
+Route::get('/reservation/{reference}/{token}/pass', [PassController::class, 'show'])->name('reservations.pass');
+Route::get('/reservation/{reference}/{token}/pass.pdf', [PassController::class, 'pdf'])
+    ->middleware('throttle:forms')->name('reservations.pass.pdf');
 Route::post('/reservation/{reference}/{token}/payer', [PaymentController::class, 'checkout'])
     ->middleware('throttle:forms')->name('reservations.pay');
 Route::get('/reservation/{reference}/{token}/paiement/retour', [PaymentController::class, 'return'])->name('payments.return');
@@ -89,6 +93,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('messages', Admin\ContactMessageController::class)->only(['index', 'show', 'update', 'destroy']);
         Route::post('push', [PushSubscriptionController::class, 'storeAdmin'])->name('push.store');
+        Route::get('entree/{code}', [Admin\CheckInController::class, 'show'])->name('checkin.show');
+        Route::post('entree/{code}', [Admin\CheckInController::class, 'store'])->name('checkin.store');
         Route::post('messages/{message}/repondre', [Admin\ContactMessageController::class, 'reply'])->name('messages.reply');
 
         Route::resource('faqs', Admin\FaqController::class)->except('show');
