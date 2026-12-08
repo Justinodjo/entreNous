@@ -9,5 +9,7 @@
 <li>N° de réservation : <strong>{{ $reservation->reference }}</strong></li>
 <li>Montant payé : {{ number_format($reservation->total_fcfa, 0, ',', ' ') }} FCFA</li>
 </ul>
+<p><a href="{{ $passUrl }}" style="display: inline-block; background: #E5262D; color: #ffffff; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: bold">Voir mon pass (QR code) et le télécharger en PDF</a></p>
+<p>Présentez ce QR code à l'accueil le soir du dîner.</p>
 <p><a href="{{ $url }}" style="color: #E5262D">Voir ma réservation et l'ajouter à mon agenda</a></p>
 @endsection
