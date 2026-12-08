@@ -583,3 +583,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (min-width:640px){.calendar__item{grid-template-columns:150px 1fr auto;gap:18px}}
 .booking__early{margin-top:6px;font-size:13px;color:#fff;opacity:.9}
 .dcard small{opacity:.8}
+
+
+
+
+/* mot-fondatrice-v1 : section « Le mot de la fondatrice » (page Contact) */
+.founder{max-width:1200px;margin:0 auto;padding:48px 24px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px}
+.founder__media{position:relative;flex:0 1 340px;width:100%;max-width:420px;margin:0}
+.founder__photo{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:10/9;object-fit:cover;object-position:50% 20%;border-radius:20px;background:#E5E1DC}
+.founder__blob{position:absolute;z-index:0;left:-22px;bottom:34px;width:96px;height:88px;border-radius:50% 50% 46% 54%/52% 48% 52% 48%;background:var(--cyan)}
+.founder__drop{position:absolute;z-index:0;right:-8px;top:-14px;width:30px;height:30px;border-radius:0 50% 50% 50%;background:var(--red);transform:rotate(-135deg)}
+.founder__id{position:relative;z-index:2;display:flex;flex-direction:column;gap:2px;margin-top:14px;font-size:14px;color:var(--muted)}
+.founder__id strong{color:var(--navy);font-size:15px}
+.founder__text{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.founder__title{font-size:28px;line-height:1.2}
+.founder__text p{margin:0;font-size:15px;line-height:1.75;color:var(--muted)}
+.founder__promise{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--navy)}
+@media (min-width:768px){.founder{padding:64px 24px;gap:48px}.founder__title{font-size:32px}.founder__text p{font-size:16px}}
+@media (min-width:1025px){.founder{padding:80px 24px;gap:64px}.founder__media{flex-basis:340px}.founder__text{flex-basis:520px}.founder__title{font-size:36px}}
