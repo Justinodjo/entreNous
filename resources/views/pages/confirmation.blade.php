@@ -52,6 +52,7 @@
 <script src="{{ asset('assets/js/push.js') }}" defer></script>
 @endif
 <div class="done__actions">
+@if ($paid)<a class="btn btn--red btn--sm2" href="{{ route('reservations.pass', [$reservation->reference, $reservation->access_token]) }}">Voir mon pass (QR code)</a>@endif
 <a class="btn btn--red btn--sm2" href="{{ route('reservations.calendar', [$reservation->reference, $reservation->access_token]) }}">Ajouter à mon agenda</a>
 @if ($mapQuery !== '')<a class="btn btn--outline btn--sm3" href="https://www.google.com/maps/search/?api=1&query={{ $mapQuery }}" target="_blank" rel="noopener">Itinéraire</a>@endif
 </div>
