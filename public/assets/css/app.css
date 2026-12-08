@@ -601,3 +601,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .founder__promise{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--navy)}
 @media (min-width:768px){.founder{padding:64px 24px;gap:48px}.founder__title{font-size:32px}.founder__text p{font-size:16px}}
 @media (min-width:1025px){.founder{padding:80px 24px;gap:64px}.founder__media{flex-basis:340px}.founder__text{flex-basis:520px}.founder__title{font-size:36px}}
+
+
+
+/* ---------- Pass d'entrée (page web) ---------- */
+.pass{padding:48px 24px 72px}
+.pass__card{max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.pass__head{background:var(--navy);color:#fff;padding:26px 24px;text-align:center}
+.pass__brand{font-family:var(--serif);font-size:30px}
+.pass__tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:6px}
+.pass__body{padding:24px}
+.pass__title{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;color:var(--navy);margin:0 0 12px}
+.pass__list{margin:0}
+.pass__row{margin:12px 0}
+.pass__row dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pass__row dd{margin:2px 0 0;font-weight:600}
+.pass__qr{margin:22px auto 8px;max-width:280px;padding:10px;border:1px dashed var(--lav2);border-radius:16px}
+.pass__qr svg{display:block;width:100%;height:auto}
+.pass__ref{text-align:center;font-weight:700;letter-spacing:.18em;color:var(--navy)}
+.pass__note{text-align:center;font-size:13px;color:var(--muted);margin:8px 0 0}
+.pass__actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+@media (min-width:768px){.pass{padding:88px 24px 112px}.pass__body{padding:32px 36px}}
+
