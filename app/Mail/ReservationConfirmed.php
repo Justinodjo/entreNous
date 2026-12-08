@@ -29,6 +29,7 @@ class ReservationConfirmed extends Mailable
             with: [
                 'reservation' => $this->reservation->loadMissing('dinner.partner'),
                 'url' => route('reservations.show', [$this->reservation->reference, $this->reservation->access_token]),
+                'passUrl' => route('reservations.pass', [$this->reservation->reference, $this->reservation->access_token]),
             ],
         );
     }
