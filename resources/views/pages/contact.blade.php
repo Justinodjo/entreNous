@@ -3,6 +3,27 @@
 @section('title', 'Contact et FAQ – Entre nous · Dîner privé')
 
 @section('content')
+{{-- Le mot de la fondatrice (maquette « Contact, mot de la fondatrice et FAQ ») --}}
+<section class="founder" id="mot-de-la-fondatrice">
+<figure class="founder__media">
+<span class="founder__blob" aria-hidden="true"></span>
+<span class="founder__drop" aria-hidden="true"></span>
+<img class="founder__photo" src="{{ asset('assets/img/fondatrice-kadidjath-chitou.jpg') }}" alt="Portrait de Kadidjath Chitou, fondatrice d’Entre nous · Dîner privé" width="1000" height="900" loading="lazy">
+<figcaption class="founder__id"><strong>Kadidjath CHITOU</strong><span>Fondatrice, Entre nous · Dîner privé</span></figcaption>
+</figure>
+<div class="founder__text">
+<div class="eyebrow eyebrow--red eyebrow--wide">Le mot de la fondatrice</div>
+<h2 class="h2 founder__title">Les rencontres se multiplient,<br>les formats changent,<br>mais une vraie conversation reste <span class="script script--red">rare.</span></h2>
+<p>En 2018, je ne cherchais pas à créer un événement de plus. Je voulais réunir quelques proches, en famille, entre amis ou entre collègues, autour d’un bon repas et d’activités ludiques. C’était un moment convivial pour décompresser le temps d’une journée.</p>
+<p>De cette envie est né le Brunch en Blanc. En quatre éditions, plus de 1&nbsp;000 personnes nous ont rejoints à Cotonou pour partager nos tables, nos rires et nos idées. Cette belle aventure m’a appris une chose&nbsp;: plus la salle grandit, plus il devient difficile d’échanger vraiment.</p>
+<p>Aujourd’hui, la table se resserre. Ce n’est pas pour exclure, c’est pour mieux recevoir. «&nbsp;Entre nous&nbsp;» réunit quelques professionnels d’un même secteur autour d’un dîner soigné jusque dans les moindres détails. On y prend le temps de se connaître. On y parle franchement des défis du monde professionnel. Et l’on repart avec des solutions concrètes, parfois même avec de nouveaux alliés.</p>
+<p>Car l’idée d’Entre nous n’est pas de multiplier les rencontres, mais de provoquer les bonnes. Ce sont des échanges d’où peut naître une idée, une collaboration, une opportunité… ou une belle amitié.</p>
+<p><em class="founder__promise">Ce qui se dit à table reste entre nous.</em> C’est la promesse que je tiens à protéger&nbsp;: la confiance, le partage et l’envie sincère d’aider l’autre à avancer.</p>
+<p>Nous sommes moins nombreux, mais chaque échange compte davantage. Que vous dirigiez, entrepreniez ou exerciez, une place vous attend à notre table.</p>
+</div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
 <section class="contact">
 <div class="contact__info">
 <div class="eyebrow eyebrow--red eyebrow--wide">Contact</div>
