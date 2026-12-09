@@ -18,6 +18,9 @@
 <label class="field">Logo (JPG, PNG, WebP — 2 Mo max)
 <input type="file" name="logo" accept="image/jpeg,image/png,image/webp" class="input">
 @error('logo')<span class="field__error">{{ $message }}</span>@enderror</label>
+<label class="field">Photo de l'établissement (JPG, PNG, WebP — 4 Mo max, affichée sur la page du dîner)
+<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" class="input">
+@error('photo')<span class="field__error">{{ $message }}</span>@enderror</label>
 <label class="check"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $partner->is_active))> Actif (affiché sur le site)</label>
 <div class="field--wide"><button class="btn btn--primary" type="submit">Enregistrer</button> <a class="btn" href="{{ route('admin.partners.index') }}">Annuler</a></div>
 </form>
