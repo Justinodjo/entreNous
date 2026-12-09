@@ -50,8 +50,10 @@ class PartnerController extends Controller
             return back()->withErrors(['form' => 'Ce partenaire accueille des dîners : désactivez-le plutôt que de le supprimer.']);
         }
 
-        if ($partner->logo_path) {
-            Storage::disk('public')->delete($partner->logo_path);
+        foreach ([$partner->logo_path, $partner->photo_path] as $file) {
+            if ($file) {
+                Storage::disk('public')->delete($file);
+            }
         }
         $partner->delete();
 
@@ -67,7 +69,7 @@ class PartnerController extends Controller
 
     private function payload(PartnerRequest $request, ?Partner $partner = null): array
     {
-        $data = $request->safe()->except(['logo', 'is_active', 'sort_order']);
+        $data = $request->safe()->except(['logo', 'photo', 'is_active', 'sort_order']);
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = (int) $request->input('sort_order', 0);
 
@@ -76,6 +78,13 @@ class PartnerController extends Controller
                 Storage::disk('public')->delete($partner->logo_path);
             }
             $data['logo_path'] = $request->file('logo')->store('partners', 'public');
+        }
+
+        if ($request->hasFile('photo')) {
+            if ($partner?->photo_path) {
+                Storage::disk('public')->delete($partner->photo_path);
+            }
+            $data['photo_path'] = $request->file('photo')->store('partners', 'public');
         }
 
         return $data;
