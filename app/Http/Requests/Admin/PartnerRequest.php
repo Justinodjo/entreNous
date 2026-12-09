@@ -28,6 +28,7 @@ class PartnerRequest extends FormRequest
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:65000'],
             // Logos : formats raster uniquement (le SVG est exclu volontairement : risque XSS).
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ];
     }
 }
