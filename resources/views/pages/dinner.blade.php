@@ -51,7 +51,9 @@
 
 @if ($dinner->partner)
 <div class="host">
-@if ($dinner->partner->logoUrl())
+@if ($dinner->partner->photoUrl())
+<div class="host__photo host__photo--cover"><img src="{{ $dinner->partner->photoUrl() }}" alt="Photo de {{ $dinner->partner->name }}"></div>
+@elseif ($dinner->partner->logoUrl())
 <div class="host__photo host__photo--logo"><img src="{{ $dinner->partner->logoUrl() }}" alt="Logo de {{ $dinner->partner->name }}"></div>
 @else
 <div class="host__photo" role="img" aria-label="Emplacement photo du restaurant hôte"></div>
