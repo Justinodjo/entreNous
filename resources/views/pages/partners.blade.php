@@ -39,7 +39,7 @@
 @if ($partners->isNotEmpty())
 <section class="trust">
 <div class="trust__inner">
-<div class="eyebrow eyebrow--navy eyebrow--wide">Ils nous accueillent et nous accompagnent</div>
+<div class="eyebrow eyebrow--navy eyebrow--wide">Ils nous accueillent</div>
 <div class="trust__row">
 @foreach ($partners as $partner)
 @unless ($loop->first)<div class="trust__sep" aria-hidden="true"></div>@endunless
