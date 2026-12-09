@@ -623,3 +623,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .pass__actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
 @media (min-width:768px){.pass{padding:88px 24px 112px}.pass__body{padding:32px 36px}}
 
+
+/* ---------- Photo du restaurant hôte et icônes du pied de page compact ---------- */
+.host__photo--cover{border:0;padding:0;overflow:hidden;background:#E9EAF2}
+.host__photo--cover img{display:block;width:100%;height:100%;object-fit:cover}
+.footer__icons{display:flex;gap:12px;align-items:center}
