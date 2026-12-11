@@ -51,6 +51,7 @@ class PaymentService
 
         $payment = $reservation->payments()->create([
             'provider' => 'fedapay',
+            'environment' => $this->gateway->environment(),
             'status' => TransactionStatus::Pending,
             'amount_fcfa' => $reservation->total_fcfa,
         ]);
@@ -78,7 +79,11 @@ class PaymentService
      */
     public function syncFromProvider(string $transactionId): ?Payment
     {
-        $payment = Payment::query()->where('provider_transaction_id', $transactionId)->first();
+        // Seuls les paiements créés dans l'environnement actuel sont concernés : un numéro de transaction sandbox ne doit jamais être relu en live.
+        $payment = Payment::query()
+            ->where('environment', $this->gateway->environment())
+            ->where('provider_transaction_id', $transactionId)
+            ->first();
 
         if (! $payment) {
             return null;
