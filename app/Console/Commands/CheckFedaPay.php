@@ -40,7 +40,7 @@ class CheckFedaPay extends Command
         $base = $env === 'live' ? 'https://api.fedapay.com/v1' : 'https://sandbox-api.fedapay.com/v1';
 
         try {
-            $response = Http::withToken($key)->acceptJson()->timeout(15)->get($base.'/transactions', ['per_page' => 1]);
+            $response = Http::withToken($key)->acceptJson()->timeout(15)->get($base.'/transactions/search', ['per_page' => 1]);
             $this->line('API FedaPay   : HTTP '.$response->status().($response->successful() ? ' (clé acceptée)' : ''));
 
             if (! $response->successful()) {
