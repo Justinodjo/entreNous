@@ -67,9 +67,33 @@ class FedaPayGateway implements PaymentGateway
         return ['event' => (string) $event->name, 'transaction_id' => $id !== null ? (string) $id : null];
     }
 
+    /**
+     * La clé secrète fait foi : « sk_live_… » ne fonctionne qu'en live, « sk_sandbox_… » qu'en sandbox.
+     * À défaut (clé inhabituelle), on suit FEDAPAY_ENVIRONMENT (« live » ou « production »), sinon sandbox.
+     */
+    public function environment(): string
+    {
+        $key = $this->secretKey();
+
+        if (str_starts_with($key, 'sk_live_')) {
+            return 'live';
+        }
+
+        if (str_starts_with($key, 'sk_sandbox_')) {
+            return 'sandbox';
+        }
+
+        return in_array(strtolower(trim((string) config('services.fedapay.environment'))), ['live', 'production'], true) ? 'live' : 'sandbox';
+    }
+
+    private function secretKey(): string
+    {
+        return trim((string) config('services.fedapay.secret_key'), " \t\n\r\0\x0B\"'");
+    }
+
     private function configure(): void
     {
-        FedaPay::setApiKey((string) config('services.fedapay.secret_key'));
-        FedaPay::setEnvironment((string) config('services.fedapay.environment', 'sandbox'));
+        FedaPay::setApiKey($this->secretKey());
+        FedaPay::setEnvironment($this->environment());
     }
 }
