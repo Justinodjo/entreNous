@@ -8,6 +8,9 @@ use App\Models\Reservation;
 /** Passerelle de paiement en ligne (implémentation actuelle : FedaPay). */
 interface PaymentGateway
 {
+    /** Environnement réellement utilisé : « sandbox » (tests) ou « live » (vrais paiements). */
+    public function environment(): string;
+
     /**
      * Crée une transaction et renvoie son identifiant ainsi que l'URL de la page de paiement hébergée.
      *
