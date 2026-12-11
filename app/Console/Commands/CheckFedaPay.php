@@ -9,16 +9,19 @@ use Throwable;
 /** Diagnostic du paiement FedaPay : n'affiche jamais la clé en entier. */
 class CheckFedaPay extends Command
 {
-    protected $signature = 'fedapay:check';
+    protected $signature = 'fedapay:check {--create : Crée aussi une transaction de test de 100 FCFA (en live, elle restera impayée)}';
 
     protected $description = 'Vérifie la configuration FedaPay (clé, bibliothèque, connexion à l\'API, création d\'une transaction de test).';
 
     public function handle(): int
     {
         $key = (string) config('services.fedapay.secret_key');
-        $env = (string) config('services.fedapay.environment', 'sandbox');
+        $env = app(\App\Contracts\PaymentGateway::class)->environment();
 
-        $this->line('Environnement : '.$env);
+        $this->line('Environnement : '.$env.' (déduit de la clé ; FEDAPAY_ENVIRONMENT='.(config('services.fedapay.environment') ?: 'non défini').')');
+        if ($env === 'sandbox') {
+            $this->warn('MODE TEST : aucun vrai paiement. Pour les vrais paiements, utilisez la clé « sk_live_… ».');
+        }
         $this->line('Clé secrète   : '.($key === '' ? 'ABSENTE (ligne FEDAPAY_SECRET_KEY vide ou manquante)' : substr($key, 0, 11).'… ('.strlen($key).' caractères)'));
 
         if ($key !== '' && ! str_starts_with($key, 'sk_')) {
@@ -47,7 +50,7 @@ class CheckFedaPay extends Command
             $this->error('Connexion impossible : '.$e->getMessage());
         }
 
-        if ($sdk && $key !== '') {
+        if ($sdk && $key !== '' && ($env === 'sandbox' || $this->option('create'))) {
             try {
                 \FedaPay\FedaPay::setApiKey($key);
                 \FedaPay\FedaPay::setEnvironment($env);
@@ -60,6 +63,10 @@ class CheckFedaPay extends Command
             } catch (Throwable $e) {
                 $this->error('Création de transaction : '.get_class($e).' : '.mb_substr($e->getMessage(), 0, 300));
             }
+        }
+
+        if ($env === 'live' && ! $this->option('create')) {
+            $this->line('Création de transaction : ignorée en live (ajoutez --create pour la tester).');
         }
 
         return self::SUCCESS;
