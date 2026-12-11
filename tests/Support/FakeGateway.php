@@ -15,6 +15,13 @@ class FakeGateway implements PaymentGateway
 
     public bool $failCreate = false;
 
+    public string $environment = 'sandbox';
+
+    public function environment(): string
+    {
+        return $this->environment;
+    }
+
     public function createCheckout(Reservation $reservation, string $callbackUrl): array
     {
         if ($this->failCreate) {
